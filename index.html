@@ -584,7 +584,7 @@
         <div class="flow-dot" style="background:var(--purple);">5</div>
         <div class="flow-card">
           <h3>Cross-Venue Arbitrage</h3>
-          <p>MMs operate on <span class="highlight">every major exchange simultaneously</span>. If ETH is $3,400 on Binance and $3,402 on OKX, they buy on Binance and sell on OKX — pocketing $2 risk-free. This keeps prices aligned across venues. Without MMs, the same token could trade at wildly different prices on different exchanges.</p>
+          <p>MMs operate on <span class="highlight">every major exchange simultaneously</span>. If ETH is $3,400 on Binance and $3,402 on OKX, they buy on Binance and sell on OKX — pocketing about $2 per ETH before fees. This keeps prices aligned across venues. Without MMs, the same token could trade at wildly different prices on different exchanges.</p>
         </div>
       </div>
 
@@ -663,7 +663,7 @@
         <div class="compare-row"><div class="label">Spread</div><div class="value">Fixed fee tier (0.05%, 0.3%, or 1% on Uniswap). You don't control it. Can't widen spread when volatility spikes. Can't withdraw fast enough to avoid toxic flow.</div></div>
         <div class="compare-row"><div class="label">Risk Mgmt</div><div class="value">Minimal. Concentrated LP gives range control but no real-time hedging. No derivatives overlay. If price moves out of range, you're 100% in the losing asset. No active rebalancing unless you manually intervene.</div></div>
         <div class="compare-row"><div class="label">Revenue</div><div class="value">Trading fees proportional to your share of the pool. Often 5-30% APR in fees, BUT impermanent loss frequently eats most or all of it. Net returns often negative vs. just holding.</div></div>
-        <div class="compare-row"><div class="label">Impermanent Loss</div><div class="value">The defining risk. As price moves, the AMM automatically sells your winning asset and buys the losing one. You always end up with more of whichever token dropped. On a 50% price move, IL is ~5.7% — and it's permanent if you withdraw.</div></div>
+        <div class="compare-row"><div class="label">Impermanent Loss</div><div class="value">The defining risk. As price moves, the AMM automatically sells your winning asset and buys the losing one. You always end up with more of whichever token dropped. If price halves or doubles, IL is ~5.7% — and it's permanent if you withdraw.</div></div>
         <div class="compare-row"><div class="label">Capital Req</div><div class="value">Any amount. $100 to $10M+. Permissionless. No minimum. No exchange relationship needed. Fully on-chain.</div></div>
         <div class="compare-row"><div class="label">Edge</div><div class="value">None inherent. You're providing a public good (liquidity) and getting paid for it — but sophisticated actors (arbitrageurs, MEV bots) extract value from your positions by trading against you when they know the price has moved.</div></div>
       </div>
@@ -704,7 +704,7 @@
       <div class="influence-card c-orange">
         <div class="card-icon">🪙</div>
         <h4>Token Listings & Survival</h4>
-        <p>New tokens NEED market makers to survive. Exchanges require minimum liquidity commitments for listings. MMs sign retainer contracts ($4K-$50K+/mo) to provide order book depth for small/mid-cap tokens. Without an MM, a token's order book is empty, price is volatile, and the exchange delists it. MMs literally decide which tokens live or die.</p>
+        <p>New tokens NEED market makers to survive. Exchanges require minimum liquidity commitments for listings. MMs sign retainer contracts ($4K-$50K+/mo), or take a token loan with call options, to provide order book depth for small/mid-cap tokens. Without an MM, a token's order book is empty, price is volatile, and the exchange delists it. MMs literally decide which tokens live or die.</p>
       </div>
 
       <div class="influence-card c-red">
@@ -716,7 +716,7 @@
       <div class="influence-card c-cyan">
         <div class="card-icon">🎭</div>
         <h4>Information Asymmetry</h4>
-        <p>MMs see order flow across every venue simultaneously. They know if big buyers are accumulating before anyone else. They adjust quotes (widen spreads, pull bids) before news hits public channels. This "informed flow detection" means MMs are always better positioned than retail — they see the wave before it hits.</p>
+        <p>MMs see order flow across every venue simultaneously. They know if big buyers are accumulating before anyone else. They adjust quotes (widen spreads, pull bids) as soon as flow turns one-sided, often before the reason is public. This "informed flow detection" means MMs are always better positioned than retail — they see the wave before it hits.</p>
       </div>
     </div>
 
@@ -728,7 +728,7 @@
   <!-- ==================== TAB 5: 10/10 CRASH ==================== -->
   <div id="tab-crash" class="tab-content">
     <div class="section-label">Case Study</div>
-    <div class="section-title">How MMs Got Destroyed on 10/10/25</div>
+    <div class="section-title">How MMs Got Hit on 10/10/25</div>
 
     <div class="stat-row">
       <div class="stat-box"><div class="num red">$19B</div><div class="lbl">Liquidated</div></div>
@@ -758,7 +758,7 @@
         <div class="crash-time">21:10–21:30</div>
         <div class="crash-desc">
           <h4>Liquidation cascade begins</h4>
-          <p>With no depth in the book, forced liquidations hit empty bids. Each liquidation pushes price lower, triggering the next wave. $6.93B liquidated in 40 minutes — $10.39B/hour rate vs. $0.12B/hour before the crash.</p>
+          <p>With no depth in the book, forced liquidations hit empty bids. Each liquidation pushes price lower, triggering the next wave. $6.93B liquidated between 20:50 and 21:30 — a $10.39B/hour rate vs. $0.12B/hour before the crash.</p>
         </div>
       </div>
 
@@ -782,7 +782,7 @@
         <div class="crash-time">22:00+</div>
         <div class="crash-desc">
           <h4>Cascade exhausts itself</h4>
-          <p>Eventually, forced selling runs out of positions to liquidate. Surviving MMs and arb bots return to "buy the dip." Prices partially stabilize. But the damage is done: BTC at ~$104K (down ~15%), SOL down 40%, memecoins down 60%+. Many MM desks are materially impaired.</p>
+          <p>Eventually, forced selling runs out of positions to liquidate. Surviving MMs and arb bots return to "buy the dip." Prices partially stabilize. But the damage is done: BTC at ~$104K (down ~15%), SOL down ~33% at the low, memecoins down 60%+. Several MM desks took heavy losses.</p>
         </div>
       </div>
 
@@ -790,7 +790,7 @@
         <div class="crash-time">Aftermath</div>
         <div class="crash-desc">
           <h4>Structural damage persists for months</h4>
-          <p>Open interest down 40%+ from October highs. Funding rates normalized (less MM revenue). Several desks reduced operations or shut down. The "easy yield" from delta-neutral strategies collapsed below 4%. Market depth remains thinnest since 2022. MMs learned the exchange itself is a counterparty risk.</p>
+          <p>Open interest down 40%+ from October highs. Funding rates normalized (less MM revenue). Several desks reportedly cut risk and quoted less. The "easy yield" from delta-neutral strategies collapsed below 4%. Market depth remains thinnest since 2022. MMs learned the exchange itself is a counterparty risk.</p>
         </div>
       </div>
     </div>
@@ -815,29 +815,29 @@ function switchTab(id) {
 // ===== ORDER BOOK VISUALIZATION =====
 const bookNormal = {
   asks: [
-    { price: '104,823', size: '142.3', pct: 95, mm: true },
-    { price: '104,820', size: '89.7', pct: 72, mm: true },
-    { price: '104,818', size: '214.1', pct: 100, mm: true },
-    { price: '104,815', size: '45.2', pct: 40, mm: false },
-    { price: '104,812', size: '167.8', pct: 88, mm: true },
+    { price: '104,813.9', size: '142.3', pct: 95, mm: true },
+    { price: '104,813.4', size: '89.7', pct: 72, mm: true },
+    { price: '104,813.0', size: '214.1', pct: 100, mm: true },
+    { price: '104,812.6', size: '45.2', pct: 40, mm: false },
+    { price: '104,812.1', size: '167.8', pct: 88, mm: true },
   ],
   bids: [
-    { price: '104,810', size: '183.4', pct: 92, mm: true },
-    { price: '104,807', size: '56.1', pct: 45, mm: false },
-    { price: '104,805', size: '201.7', pct: 98, mm: true },
-    { price: '104,802', size: '134.6', pct: 82, mm: true },
-    { price: '104,800', size: '78.3', pct: 60, mm: true },
+    { price: '104,811.9', size: '183.4', pct: 92, mm: true },
+    { price: '104,811.5', size: '56.1', pct: 45, mm: false },
+    { price: '104,811.0', size: '201.7', pct: 98, mm: true },
+    { price: '104,810.6', size: '134.6', pct: 82, mm: true },
+    { price: '104,810.1', size: '78.3', pct: 60, mm: true },
   ],
-  spread: 'Spread: $2.00 (0.002%)'
+  spread: 'Spread: $0.20 (0.02 bps)'
 };
 
 const bookCrash = {
   asks: [
-    { price: '106,200', size: '2.1', pct: 12, mm: false },
-    { price: '105,800', size: '0.4', pct: 4, mm: false },
-    { price: '105,500', size: '5.8', pct: 18, mm: false },
-    { price: '105,100', size: '0.0', pct: 0, mm: false },
-    { price: '104,900', size: '1.2', pct: 8, mm: false },
+    { price: '105,800', size: '2.1', pct: 12, mm: false },
+    { price: '105,100', size: '0.4', pct: 4, mm: false },
+    { price: '104,600', size: '5.8', pct: 18, mm: false },
+    { price: '104,100', size: '0.0', pct: 0, mm: false },
+    { price: '103,774', size: '1.2', pct: 8, mm: false },
   ],
   bids: [
     { price: '103,500', size: '0.8', pct: 6, mm: false },
@@ -846,19 +846,18 @@ const bookCrash = {
     { price: '101,500', size: '12.4', pct: 28, mm: false },
     { price: '100,000', size: '45.1', pct: 42, mm: false },
   ],
-  spread: 'Spread: $1,400 (1.34%) — 670× wider'
+  spread: 'Spread: $274 (26.4 bps) — 1,321× wider'
 };
 
 function renderBook(state) {
   const data = state === 'normal' ? bookNormal : bookCrash;
   const container = document.getElementById('book-container');
 
-  let html = '<div class="book-title">BTC/USDT Order Book — ' + (state === 'normal' ? 'Normal Conditions' : '10/10 Crash Peak') + '</div>';
+  let html = '<div class="book-title">BTC/USDT Order Book — ' + (state === 'normal' ? 'Normal Conditions' : '10/10 Crash Peak') + ' (illustrative)' + '</div>';
   html += '<div class="book-viz">';
 
-  // Asks (reversed so highest at top)
-  for (let i = data.asks.length - 1; i >= 0; i--) {
-    const a = data.asks[i];
+  // Asks are listed highest first, so the best ask sits next to the spread
+  for (const a of data.asks) {
     html += `<div class="book-row ask">
       <span class="price">$${a.price}</span>
       <span class="size">${a.size} BTC</span>
